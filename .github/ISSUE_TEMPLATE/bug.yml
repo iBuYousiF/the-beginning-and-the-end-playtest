@@ -1,0 +1,49 @@
+name: "بلّغ عن مشكلة / Report a bug"
+description: "شي خرب أو ما اشتغل صح في اللعبة / Something broke or did not work right"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        شكراً إنك جربت اللعبة! عبّي اللي تقدر عليه، ولا تشيل هم لو ما تعرف كل شي.
+        Thanks for playing! Fill in what you can.
+  - type: textarea
+    id: what
+    attributes:
+      label: "شو صار؟ / What happened?"
+      placeholder: "مثال: العمال وقفوا ما يشتغلون بعد الموجة 3"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "شو كنت تسوي قبلها؟ / What were you doing just before?"
+      placeholder: "1. ...  2. ...  3. ..."
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "قد إيش مزعجة؟ / How bad is it?"
+      options:
+        - "اللعبة طفت أو علّقت / Crash or freeze"
+        - "ما قدرت أكمل / Could not continue"
+        - "مزعجة بس كملت / Annoying but I could continue"
+        - "شي بسيط / Small thing"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "النسخة / Version"
+      placeholder: "v0.1.0"
+  - type: textarea
+    id: shots
+    attributes:
+      label: "صور أو فيديو / Screenshots or video"
+      description: "اسحب الصور هني / Drag images here"
+  - type: textarea
+    id: log
+    attributes:
+      label: "تقرير الجلسة / Session report"
+      description: |
+        ملف التقرير في: %APPDATA%\Godot\app_userdata\The Beginning and the End\playtest\
+        اسحب آخر ملف .txt هني. / Drag the newest .txt file from that folder here.
